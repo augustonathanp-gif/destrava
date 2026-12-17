@@ -339,6 +339,45 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
 .fold:nth-child(2){animation-delay:.04s}.fold:nth-child(3){animation-delay:.08s}.fold:nth-child(4){animation-delay:.12s}.fold:nth-child(n+5){animation-delay:.16s}
 .bk{display:inline-flex;align-items:center;margin:14px 0 10px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 13px 'Inter Tight',sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.fold,.sbw,.tc,.bk,.cont,.root{animation:none}}
+
+/* ===== v4: cor a cada toque, subtítulo fora, frase invertida, respiro ===== */
+.fl{background:var(--hot)!important;color:#1a0010!important;border-color:#fff!important;transition:none!important}
+.fl *{color:#1a0010!important}
+button{transition:background .2s,color .2s,border-color .2s,transform .12s}
+button:active{transform:scale(.97)}
+.adesc{margin:16px 6px 6px;font-size:15px;line-height:1.5;color:var(--mut)}
+.folders{gap:26px;padding-top:14px}
+.fold .area{padding:20px 18px}
+.fold .meta{margin-top:8px}
+.subs{gap:16px;margin-top:22px}
+.sbw{background:none;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:10px}
+.sbw.open{border:0}
+.sb{background:#fff;color:#0a0a0a;border-radius:16px;padding:18px 16px;gap:14px}
+.sb .ba{height:28px}
+.sb b{font-family:var(--logo);font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.01em;line-height:1.1;color:#0a0a0a}
+.sb span{color:#555;font-weight:700}
+.sb svg{color:#0a0a0a}
+.sbw.open .sb{background:#fff}
+.tcs{padding:6px 14px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+.tc{padding:17px 4px;gap:14px}
+.tc:first-child{border-top:0}
+.tc b{font-size:15px}
+.cont{margin-top:18px}
+.root{margin-bottom:4px}
+.sec-t{margin:26px 0 8px}
+.pg .in{padding:8px 20px}
+.pg h1{margin:8px 0 20px}
+.about{padding:18px;margin-bottom:24px}
+.ex{padding:18px 18px 16px;margin-bottom:16px}
+.ex p{margin:10px 0 16px;line-height:1.55}
+.ex .ac{gap:10px}
+.ex,.ex p,.ex .n,.ex .ac button{transition:background .25s,color .25s,box-shadow .25s,border-color .25s}
+.ex.lit{background:#fff!important;border-color:#fff!important;color:#0a0a0a;box-shadow:0 0 22px rgba(255,255,255,.26)!important}
+.ex.lit p{color:#0a0a0a}
+.ex.lit .n{color:#777}
+.ex.lit .ph{color:#c2185b;border-color:#c2185b;background:rgba(194,24,91,.08)}
+.ex.lit .ac button{color:#222;border-color:rgba(0,0,0,.22);background:rgba(0,0,0,.05)}
+.ex.lit .ac button.on{color:#1a0010;background:var(--amber);border-color:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3130,7 +3169,7 @@ function mapView(){
   AREAS.forEach(a=>{
     if(foc&&a.id!==openArea)return;
     const hot=HOT.has(a.id),ls=a.T.flatMap(b=>b.L),on=ls.filter(l=>S.seen[l.id]).length,op=openArea===a.id;
-    h+=`<div class="fold ${op?"open":""}" id="f-${a.id}"><button class="g area ${hot?"hot":""} ${on?"part":""} ${op?"open":""}" data-a="area" data-k="${a.id}"><h2>${esc(a.t)}<i>${ic(op?"dn":"chev")}</i></h2><div class="meta">${a.T.length} subpasta${a.T.length>1?"s":""} · ${ls.length} técnicas · ${on} vistas</div>${op?`<p>${esc(a.d)}</p>`:""}</button>`;
+    h+=`<div class="fold ${op?"open":""}" id="f-${a.id}"><button class="g area ${hot?"hot":""} ${on?"part":""} ${op?"open":""}" data-a="area" data-k="${a.id}"><h2>${esc(a.t)}<i>${ic(op?"dn":"chev")}</i></h2><div class="meta">${a.T.length} subpasta${a.T.length>1?"s":""} · ${ls.length} técnicas · ${on} vistas</div></button>${op?`<p class="adesc">${esc(a.d)}</p>`:""}`;
     if(op){h+=`<div class="subs">`;
       a.T.forEach((br,bi)=>{if(openBr&&openBr!==a.id+"-"+bi)return;const id=a.id+"-"+bi,single=a.T.length===1,bo=single||openBr===id,bon=br.L.filter(l=>S.seen[l.id]).length;
         h+=`<div class="sbw ${bo?"open":""}"><button class="sb" data-a="br" data-k="${id}"><i class="ba"></i><b>${esc(br.t)}</b><span>${bon}/${br.L.length}</span>${ic(bo?"dn":"chev")}</button>`;
@@ -3320,6 +3359,9 @@ render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 const intro=$("#intro"),hide=()=>{intro.classList.add("out");setTimeout(()=>intro.remove(),600)};
 intro.addEventListener("click",hide);setTimeout(hide,1700);
+
+/* cor muda a cada toque */
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("button");if(!t||t.disabled)return;t.classList.add("fl");setTimeout(()=>t.classList.remove("fl"),380)},{passive:true});
 </script>
 </body>
 </html>
