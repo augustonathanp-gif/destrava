@@ -378,6 +378,37 @@ button:active{transform:scale(.97)}
 .ex.lit .ph{color:#c2185b;border-color:#c2185b;background:rgba(194,24,91,.08)}
 .ex.lit .ac button{color:#222;border-color:rgba(0,0,0,.22);background:rgba(0,0,0,.05)}
 .ex.lit .ac button.on{color:#1a0010;background:var(--amber);border-color:#fff}
+
+/* ===== v5: página da técnica, seleção única, ergonomia estilo Apple ===== */
+html{-webkit-text-size-adjust:100%}
+body{font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
+button,.ex{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pg h1{margin:6px 0 8px;font-size:42px}
+.pgd{font-size:16px;line-height:1.5;color:var(--mut);margin:0 0 26px;max-width:34ch;text-wrap:pretty}
+.pgh{background:rgba(0,0,0,.62);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.06)}
+.pg,.chat{height:100dvh;overscroll-behavior:contain;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-duration:.38s}
+.pg .ex{border-radius:22px;transition:opacity .35s cubic-bezier(.32,.72,0,1),filter .35s cubic-bezier(.32,.72,0,1),transform .35s cubic-bezier(.32,.72,0,1),background .3s,color .3s,box-shadow .3s}
+.pg.sel .ex:not(.lit){opacity:.4;filter:blur(1.6px) brightness(.72);transform:scale(.982)}
+.pg.sel .ex.lit{transform:scale(1.012)}
+.ex .ac button{min-height:42px;padding:0 16px;font-size:13px}
+.back{min-height:40px;padding:0 16px}
+.dock{background:rgba(18,18,20,.66);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border-color:rgba(255,255,255,.12)}
+.dock button{min-height:44px;padding:0 20px;font-size:14px}
+.pn{backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}
+.pn button{min-height:44px}
+.tc{min-height:56px}
+.sb{min-height:60px}
+.g{border-radius:22px;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.bb{border-radius:22px;font-size:16px;line-height:1.38;max-width:80%}
+.bb.me{border-bottom-right-radius:6px}.bb.them{border-bottom-left-radius:6px}
+.cmp2{background:rgba(0,0,0,.7);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);gap:10px}
+.cmp2 textarea{font-size:16px;min-height:48px;border-radius:24px}
+.cmp2 .hp,.cmp2 .sd{width:48px;height:48px}
+.ch{background:rgba(0,0,0,.62);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+.hs .sg{min-height:52px;border-radius:18px}
+.search{font-size:16px;min-height:48px}
+.toast{backdrop-filter:blur(20px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3184,8 +3215,8 @@ function renderLeaf(){
   const x=byLeaf(view),l=x.l,i=ALL.indexOf(x),pv=ALL[i-1],nx=ALL[i+1];
   S.lastLeaf=l.id;S.seen[l.id]=1;touch();save();
   const pg=`<div class="pg" id="pg"><div class="pgh"><button class="back" data-a="close">${ic("back")}Mapa</button><div class="crumb">${esc(x.a.t)} · ${esc(x.b.t)}</div></div>
-  <div class="in"><span class="tag">${i+1} de ${ALL.length}</span><h1>${esc(l.t)}</h1><div class="g about">${ph(l.d)}</div>
-  ${l.x.map((p,k)=>`<div class="g ex ${S.lp[p]?"lit":""}" data-a="lp" data-p="${esc(p)}"><div class="n">${String(k+1).padStart(2,"0")}</div><p>${ph(p)}</p><div class="ac"><button class="cp" data-a="cp" data-p="${esc(p)}">${ic("copy")}Copiar</button><button data-a="fav" data-p="${esc(p)}" class="${S.fav.includes(p)?"on":""}">${ic("star")}${S.fav.includes(p)?"Salva":"Salvar"}</button></div></div>`).join("")}</div>
+  <div class="in"><span class="tag">${i+1} de ${ALL.length}</span><h1>${esc(l.t)}</h1><p class="pgd">${ph(l.d)}</p>
+  ${l.x.map((p,k)=>`<div class="g ex " data-a="lp" data-p="${esc(p)}"><div class="n">${String(k+1).padStart(2,"0")}</div><p>${ph(p)}</p><div class="ac"><button class="cp" data-a="cp" data-p="${esc(p)}">${ic("copy")}Copiar</button><button data-a="fav" data-p="${esc(p)}" class="${S.fav.includes(p)?"on":""}">${ic("star")}${S.fav.includes(p)?"Salva":"Salvar"}</button></div></div>`).join("")}</div>
   <div class="pn"><button data-a="leaf" data-k="${pv?pv.l.id:""}" ${pv?"":"disabled"}>‹ Anterior</button><button class="all" data-a="cpall">Copiar todas</button><button data-a="leaf" data-k="${nx?nx.l.id:""}" ${nx?"":"disabled"}>Próxima ›</button></div></div>`;
   app.innerHTML=pg;
 }
@@ -3243,13 +3274,77 @@ const PERS=[
 const PROP=/(cafe|role|bora|marcar|sair|encontr|tomar|jantar|cinema|topa|que tal|vamos|ao vivo|nos ver|se ver|feira|sabado|ir junto|ir la|passear)/;
 const CONTACT=/(whats|zap|insta|numero|telefone|contato)/;
 const MAXMSG=8;
+const INTIM=/(nude|nudes|pelad[oa]|transar|sexo|sexy|mande foto|manda foto sua|foto sem roupa)/;
+const KB={
+ alex:{age:"Tenho 24.",city:"Moro em Curitiba, já me acostumei com o frio.",job:"Sou designer de produto, passo o dia desenhando telas de app 😅",day:"Meu dia foi corrido, mas terminou bem, com café e playlist no fone.",weekend:"Sábado quero ir num café novo e domingo é dia de ficar com a Pipoca.",food:"Sou do time lanche bom: hambúrguer artesanal e qualquer coisa com doce de leite.",music:"Indie brasileiro quase o tempo todo, e todo mês vicio num som novo.",series:"Gosto de série curta, dessas que dá pra ver em duas noites.",games:"Jogo uns indies tranquilos, nada muito competitivo.",travel:"Floripa foi a última e quero muito conhecer a Chapada Diamantina.",pet:"Tenho a Pipoca, uma gata caótica que manda na casa 😂",sport:"Corro de vez em quando, mais pela playlist do que pelo esporte, hahah.",hobby:"Desenhar, ouvir música e fotografar coisa aleatória na rua.",drink:"Café sempre. Se for bar, uma cerveja gelada e boa conversa.",family:"Tenho um irmão mais novo que me zoa o tempo todo.",dream:"Quero ter meu próprio estúdio de design e viajar mais.",sign:"Libra. Dizem que é por isso que eu demoro pra escolher o que comer 😂"},
+ cris:{age:"Tenho 26.",city:"Moro no Recife, calor o ano todo.",job:"Trabalho com marketing, e à noite viro crítico(a) de série 😄",day:"Foi um dia puxado, mas agora tô de boa com um café na mão.",weekend:"Quarta é cinema, sábado é maratona de série. Rotina perfeita.",food:"Sou apaixonade por tapioca e por café da tarde, aquela mesa cheia.",music:"Ouço de tudo, mas trilha sonora de filme é meu vício.",series:"Estou numa fase de suspense, não consigo parar no meio.",games:"Jogo pouco, mas um jogo narrativo bom me prende fácil.",travel:"Quero muito conhecer Lisboa. Já fui pra Salvador e amei.",pet:"Não tenho pet ainda, mas vivo vendo vídeo de cachorro.",sport:"Caminho no fim da tarde, esporte mesmo só no sofá 😂",hobby:"Cinema, série, café e descobrir cafeteria nova.",drink:"Café coado, sempre. Sem açúcar.",family:"Minha família é grande e barulhenta, adoro.",dream:"Quero escrever roteiros um dia.",sign:"Sou de Gêmeos, e confesso que combina demais."},
+ dani:{age:"Tenho 23.",city:"Moro em Brasília, com um céu lindo no fim de tarde.",job:"Estudo educação física e treino gente nas horas vagas.",day:"Meu dia foi ótimo: treino cedo e energia lá em cima.",weekend:"Sábado costumo ir a uma feira e domingo é laboratório de receita.",food:"Amo comida de verdade: risoto, massa caseira e muita fruta.",music:"Ouço funk e pop no treino, e MPB quando tô cozinhando.",series:"Assisto pouco, mas documentário de viagem eu devoro.",games:"Jogo no celular quando tô no ônibus, nada sério.",travel:"A Chapada foi demais e quero fazer o Jalapão.",pet:"Tenho um cachorro caramelo chamado Biscoito 🐶",sport:"Treino de manhã e, quando dá, corro no parque.",hobby:"Cozinhar, trilhar e testar receita nova.",drink:"Suco natural e, de vez em quando, uma cerveja artesanal.",family:"Sou próxime da minha família, almoço de domingo é sagrado.",dream:"Quero fazer um mochilão longo pela América do Sul.",sign:"Áries, dá pra notar pela hora que eu acordo 😅"},
+ sasha:{age:"Tenho 22.",city:"Moro em Porto Alegre, tomando chimarrão no frio.",job:"Estudo design de games e faço uns desenhos por encomenda.",day:"Foi legal: desenhei um monte e ainda sobrou tempo pra jogar.",weekend:"Sábado tem jogo de tabuleiro com amigos, domingo é dia de desenhar.",food:"Pizza com borda recheada, sem discussão.",music:"Ouço trilha sonora de jogo, é o melhor som pra se concentrar.",series:"Gosto de anime e de série de fantasia.",games:"Tô no Zelda faz meses e ainda descubro coisa nova.",travel:"Quero muito ir pro Japão, nem que seja uma vez.",pet:"Tenho uma tartaruga chamada Mario. Ela é bem tranquila.",sport:"Jogo vôlei de vez em quando, por diversão.",hobby:"Desenhar, jogar e colecionar meme velho.",drink:"Refri gelado e chá de vez em quando.",family:"Tenho uma irmã que joga comigo no sofá.",dream:"Quero trabalhar num jogo que eu ame.",sign:"Sou de Peixes, vivo no mundo da lua 😂"}
+};
+const TOPICS=[
+ ["age",/(quantos anos|idade)/,"E você, quantos anos tem?"],
+ ["city",/(onde (voce )?(mora|vive)|de onde (voce )?(e|eh)|qual (a )?(sua )?cidade|mora em)/,"E você, de onde é?"],
+ ["job",/(trabalh|profiss|faz (da vida|o que)|o que voce faz|estuda|faculdade|curso)/,"E você, o que faz?"],
+ ["day",/(como (foi|esta|ta) (o )?(seu )?dia|como voce (esta|ta|vai)|tudo bem|td bem|tudo certo|como vai)/,"E o seu dia, como foi?"],
+ ["weekend",/(fim de semana|final de semana|fds|planos|vai fazer o que|o que vai fazer|hoje a noite)/,"E você, tem planos?"],
+ ["food",/(comida|comer|pizza|restaurante|prato|lanche|doce|sobremesa|janta|almoc|culinaria)/,"E você, qual sua comida favorita?"],
+ ["music",/(musica|banda|cantor|cantora|playlist|ouvindo|ouve |show)/,"E você, o que anda ouvindo?"],
+ ["series",/(serie|filme|netflix|cinema|anime|assistindo|assistir)/,"E você, o que tá assistindo?"],
+ ["games",/(jogo|game|jogar|console|videogame)/,"E você, joga alguma coisa?"],
+ ["travel",/(viagem|viajar|viajou|praia|conhece|pais )/,"E você, qual lugar sonha em conhecer?"],
+ ["pet",/(\bpet\b|cachorro|bichinho|animal|gato|gata)/,"E você, tem bichinho?"],
+ ["sport",/(esporte|academia|treino|futebol|corrida|malha|exercicio)/,"E você, pratica algo?"],
+ ["hobby",/(relax|descansa|hobby|hobbie|gosta de fazer|curte fazer|tempo livre|passatempo)/,"E você, faz o que no tempo livre?"],
+ ["drink",/(cafe|cerveja|bebida|drink|bar\b)/,"E você, bebida favorita?"],
+ ["family",/(irmao|irma|familia|mae|pai\b)/,"E a sua família, como é?"],
+ ["dream",/(sonho|futuro|objetivo|meta|daqui a)/,"E você, o que quer pro futuro?"],
+ ["sign",/(signo|mapa astral|ascendente)/,"E o seu signo?"]
+];
+const SHARED=[
+ [/^(por ?que|pq).*(gosta|curte|ama|adora)/,"Porque me deixa leve e me faz bem, é difícil explicar melhor 😄","E você, o que te deixa assim?"],
+ [/(solteir|namora|namorad|relacionamento|procurando|o que (voce )?(quer|procura)|casual|serio)/,"Tô de boa, sem pressa, querendo conhecer gente de verdade e ver no que dá 🙂","E você, o que procura por aqui?"],
+ [/(tinder|bumble|hinge|aplicativo|faz tempo aqui|primeira vez)/,"Uso de vez em quando, prefiro papo bom a ficar deslizando sem parar 😅","E você, usa faz tempo?"],
+ [/(piada|me faz rir|conta (uma )?(coisa|historia)|curiosidade)/,"Por que o livro de matemática ficou triste? Porque tinha muitos problemas 😂","Agora me conta uma sua!"],
+ [/(quem (e|eh) (voce|vc)|fala de voce|se descreve|conta sobre voce)/,"Sou uma pessoa de rotina simples, curiosa e que gosta de papo sem pressa.","E você, como se descreveria?"],
+ [/(que horas|que dia (e|eh) hoje)/,"__TIME__","Por que, tá com pressa? 😄"],
+ [/(clima|chovendo|esta (frio|calor)|ta (frio|calor)|previsao)/,"Aqui tá um clima gostoso, bom pra sair de casa.","E por aí, como tá o tempo?"],
+ [/(favorit)/,"Difícil escolher uma só, mas posso dizer que tô numa fase de coisas simples e boas.","E o seu favorito, qual é?"],
+ [/(medo|mania|esquisit|estranh)/,"Tenho a mania de reorganizar as coisas da mesa quando tô pensando, hahah.","E você, qual a sua mania?"]
+];
+const GENERIC=["Boa pergunta! Nunca parei pra pensar direito nisso, mas acho que depende do dia, hahah.","Hmm, essa me pegou! Eu diria que sim, mas com ressalvas 😄","Olha, nunca sei responder isso de primeira, mas vou ficar pensando.","Acho que sim! Mas me conta por que você perguntou 😄"];
+const FACTS=[[/capital d[ao] franca/,"Paris, claro!"],[/capital d[ao] italia/,"Roma."],[/capital d[ao] japao/,"Tóquio."],[/capital d[eo] portugal/,"Lisboa."],[/capital d[ao] argentina/,"Buenos Aires."],[/capital d[oa] brasil/,"Brasília."],[/capital d[oa]s? (eua|estados unidos)/,"Washington, D.C."],[/ceu (e|eh) azul/,"Dizem que é porque a luz azul se espalha mais na atmosfera."],[/quantos (estados|planetas)/,"O Brasil tem 26 estados e o Distrito Federal. E o sistema solar tem 8 planetas."],[/(maior|mais alto) (animal|bicho)/,"A baleia-azul é o maior animal do planeta."],[/quem (descobriu|achou) o brasil/,"Pedro Álvares Cabral, em 1500."],[/(capital|presidente|ano|quem|quando|quanto).*(guerra|revolucao|imperio)/,"Aí você me pegou, história não é meu forte e não quero falar besteira 😅"]];
+const BACK=["E você?","E por aí?","Sua vez 🙂","E você, como é?"];
+const isQ=(t,n)=>t.includes("?")||/(piada|curiosidade)/.test(n)||/^(me )?(conta|fala|diz|manda|explica|sabe)\b/.test(n)||/^(como|qual|quais|quando|onde|quem|quanto|por ?que|pq|o que|oq|que |cade|voce (e|ja|gosta|tem|mora|faz|curte|prefere)|vc )/.test(n);
+function smart(t,n,p){
+  if(INTIM.test(n))return"Opa, vamos com calma 😅 prefiro te conhecer melhor antes. Me conta outra coisa sobre você?";
+  if(/(robo|\bia\b|inteligencia artificial|chatgpt|\bbot\b|e real|e de verdade|e pessoa|voce e gente)/.test(n))return"Sou uma simulação de treino (uma IA), mas pode tratar como um papo de verdade, é assim que se treina 🙂 Vamos continuar?";
+  if(/(linda|lindo|bonit|fofo|fofa|charmos|gostei de voce|gostei do seu|gostei da sua)/.test(n)&&!/\?/.test(t))return"Ahh, que fofo 😊 Fiquei sem graça agora. Você também parece ser gente boa!";
+  if(!isQ(t,n))return null;
+  const kb=KB[p.id],outs=[];let q=null;
+  const m=n.match(/quanto (?:e|eh|da|sao)\s+([0-9+\-*x\/.,() ]+)\??$/);
+  if(m){try{const v=Function("return ("+m[1].replace(/x/g,"*").replace(/,/g,".")+")")();if(isFinite(v)){outs.push("Deu "+(+v.toFixed(2))+" aqui 😄");q="Era essa conta mesmo?"}}catch(e){}}
+  const ch=t.match(/([^?,.!]{2,60}?)\s+ou\s+([^?,.!]{2,60})/i);
+  if(ch&&!outs.length){const clean=s=>s.trim().replace(/^(e|é|a|o|um|uma|de|do|da|se)\s+/i,""),a=clean(ch[1].trim().split(/\s+/).slice(-2).join(" ")),bb=clean(ch[2].trim().split(/\s+/).slice(0,2).join(" ")),w=Math.random()<.5?a:bb;outs.push("Boa! Fico com "+w+". Tenho motivo, mas é meio difícil explicar, hahah.");q="E você, qual escolheria?"}
+  const picked=outs.length>0;
+  const yn=n.match(/(?:gosta|curte|ama|adora)\s+(?:muito\s+)?(?:de |do |da |dos |das )?([a-z0-9 ]{3,30})\??$/);
+  if(yn&&!picked&&!/^(por ?que|pq|como|qual|quando|onde)/.test(n)&&!/voce\s*$/.test(yn[1])){const x=yn[1].trim();outs.push(Math.random()<.8?pick(["Curto sim! "+cap(x)+" me anima fácil.","Gosto muito de "+x+", sim!"]):"Hmm, "+x+" não é minha praia, mas já gostei mais, hahah.")}
+  for(const [k,re,qq] of TOPICS){if(picked||outs.length>=2)break;if(re.test(n)&&kb[k]){outs.push(kb[k]);q=q||qq}}
+  for(const [re,a,qq] of SHARED){if(picked||outs.length>=2)break;if(outs.length&&a.startsWith("Difícil escolher"))continue;if(re.test(n)){outs.push(a==="__TIME__"?"Aqui são "+new Date().toTimeString().slice(0,5)+".":a);q=q||qq}}
+  if(!outs.length){for(const [re,a] of FACTS){if(re.test(n)){outs.push(a);q="Cai em prova, hahah. E você, curte esse tipo de coisa?";break}}}
+  if(!outs.length){outs.push(/^(capital|quem|quando|quanto)/.test(n)?"Não tenho certeza e não quero te falar besteira 😅 Mas me conta, por que você quer saber?":/^(por ?que|pq)/.test(n)?"Boa pergunta! Não sei explicar direito, mas agora fiquei com curiosidade. Você sabe?":/^(como|qual|quais|quando|onde|quem)/.test(n)?"Difícil responder de primeira, hahah. Acho que depende do momento. Me conta a sua versão?":pick(GENERIC));q=pick(BACK)}
+  const last=outs[outs.length-1];return outs.join(" ")+(/\?\s*$/.test(last)?"":" "+(q||pick(BACK)))}
+function reflect(t){
+  const m=t.toLowerCase().match(/(?:gosto|adoro|curto|amo|sou fa|sou louc[oa])\s+(?:muito\s+)?(?:de|do|da|dos|das|o|a|os|as)?\s*([^.,!?]{3,40})/);
+  if(!m)return null;const x=m[1].trim();
+  return pick(["Ah, "+x+"! Gostei. O que te atrai nisso?",cap(x)+", é? Conta mais, como isso começou?","Nossa, "+x+" é um ótimo assunto. Qual sua melhor lembrança disso?"])}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 function startChat(id){
   const p=id==="rand"?pick(PERS):PERS.find(x=>x.id===id);
   chat={p,msgs:[],meter:35,n:0,used:new Set(),helps:0,typing:false,hook:false,hookAt:0,end:null,help:false,hint:null,good:0,asked:0,facts:0,input:"",st:[]};
   renderChat()}
 function trainView(){
-  return`<div class="pad"><h1 class="h1">Treino</h1><p class="lead">Converse com um match de mentirinha. Sem risco: treine abrir o papo, manter o assunto e propor um encontro. Travou? Toque na <b style="color:var(--amber)">lâmpada</b> pra pedir ajuda.</p>
+  return`<div class="pad"><h1 class="h1">Treino</h1><p class="lead">Converse com um match de mentirinha. Pode perguntar o que quiser: eles respondem e puxam assunto. Treine abrir o papo, manter o assunto e propor um encontro. Travou? Toque na <b style="color:var(--amber)">lâmpada</b> pra pedir ajuda.</p>
   <div class="modes">${PERS.map((p,i)=>`<button class="g pc ${i===0?"hot":""}" data-a="sim" data-k="${p.id}"><div class="ava">${p.n[0]}</div><div><b>${p.n}</b><small>${esc(p.tag)}</small><small>${p.bio.map(esc).join(" · ")}</small></div></button>`).join("")}
   <button class="btn sec" data-a="sim" data-k="rand">Surpreenda-me</button></div></div>`}
 const mLabel=m=>m>=75?"Fluindo":m>=55?"Animado":m>=35?"Morno":"Esfriando";
@@ -3279,6 +3374,7 @@ function evalMsg(t){
   if(n.length>230){pts-=8;tags.push(["m","longa demais"])}
   if(dup){pts-=12;tags.push(["m","repetida"])}
   if(early){pts-=20;tags.push(["m","cedo pra pedir contato"])}
+  if(INTIM.test(n)){pts-=25;tags.push(["m","forçou intimidade"]);kind="weak"}
   if(kind!=="weak")kind=pts>=14?"good":pts>=4?"ok":"weak";
   return{pts,tags,kind,fact,early,prop:PROP.test(n)}}
 function send(){
@@ -3287,21 +3383,22 @@ function send(){
   const e=evalMsg(t);c.n++;c.input="";c.help=false;
   c.meter=Math.max(5,Math.min(100,c.meter+e.pts*0.6));
   c.msgs.push({f:"me",t,fb:e.tags.map(([k,s])=>`<span class="${k}">${k==="p"?"＋":"－"} ${s}</span>`).join(" · ")});
-  c.typing=true;renderChat();
+  c.typing=true;renderChat();const sm=smart(t,norm(t),c.p);
   setTimeout(()=>{
     const p=c.p;let r,second=null,finish=null;
     if(e.early)r=pick(GEN.early);
     else if(c.hook&&e.prop){if(c.meter>=55){r=p.yes;finish="invite"}else r=pick(GEN.slow)}
+    else if(sm)r=sm;
     else if(e.fact>=0){const f=p.facts[e.fact];c.used.add(e.fact);r=f.say+" "+f.ask}
     else if(c.n===1)r=e.kind==="weak"?pick(GEN.weak1):pick(GEN.ok1);
-    else r=e.kind==="good"?pick(GEN.good):e.kind==="ok"?pick(GEN.okg):pick(GEN.weakg);
+    else{const rf=e.kind!=="weak"&&reflect(t);r=rf||(e.kind==="good"?pick(GEN.good):e.kind==="ok"?pick(GEN.okg):pick(GEN.weakg))}
     if(e.kind==="good")c.good++;
     c.msgs.push({f:"them",t:r});
     if(!finish&&!c.hook&&c.n>=4&&c.meter>=55){second=p.hook;c.hook=true;c.hookAt=c.n}
     if(second)c.msgs.push({f:"them",t:second});
     if(!finish&&c.hook&&c.n-c.hookAt>=2)finish="open";
     if(!finish&&c.n>=MAXMSG)finish=c.hook?"open":"short";
-    c.typing=false;if(finish)c.end=finish;renderChat()},800+rnd(500))}
+    c.typing=false;if(finish)c.end=finish;renderChat()},Math.min(1900,700+t.length*14)+rnd(400))}
 function stagePool(){const c=chat,id=c.n===0?"abrir":c.hook?"direct":"conversa";return AREAS.find(a=>a.id===id).T.flatMap(b=>b.L)}
 function makeHint(){
   const c=chat,p=c.p,pool=shuf(stagePool()).slice(0,2),items=[];
@@ -3340,7 +3437,7 @@ document.addEventListener("click",e=>{
   else if(a==="leaf"){if(!d.k)return;const top=$("#pg");view=d.k;render();const p=$("#pg");if(p)p.scrollTop=0}
   else if(a==="close"){view=null;render()}
   else if(a==="cp")copy(d.p);
-  else if(a==="lp"){if(S.lp[d.p])delete S.lp[d.p];else S.lp[d.p]=1;save();el.classList.toggle("lit")}
+  else if(a==="lp"){const pg=$("#pg"),was=el.classList.contains("lit");pg.querySelectorAll(".ex.lit").forEach(x=>x.classList.remove("lit"));if(!was)el.classList.add("lit");pg.classList.toggle("sel",!was)}
   else if(a==="cpall"){const x=byLeaf(view);copy(x.l.t+"\n\n"+x.l.x.map((p,i)=>(i+1)+". "+p).join("\n"))}
   else if(a==="fav"){const i=S.fav.indexOf(d.p),sc=$("#pg")?$("#pg").scrollTop:0;if(i<0)S.fav.push(d.p);else S.fav.splice(i,1);save();render();const p=$("#pg");if(p)p.scrollTop=sc}
   else if(a==="sim")startChat(d.k);
@@ -3362,6 +3459,12 @@ intro.addEventListener("click",hide);setTimeout(hide,1700);
 
 /* cor muda a cada toque */
 document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("button");if(!t||t.disabled)return;t.classList.add("fl");setTimeout(()=>t.classList.remove("fl"),380)},{passive:true});
+
+/* ergonomia: háptico leve e voltar com gesto de borda */
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("button")&&navigator.vibrate)try{navigator.vibrate(6)}catch(_){}},{passive:true});
+let sx=0,sy=0,eg=false;
+document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;eg=sx<26},{passive:true});
+document.addEventListener("touchend",e=>{if(!eg)return;eg=false;const t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60){const b=document.querySelector('[data-a="close"],[data-a="qchat"]');if(b)b.click()}},{passive:true});
 </script>
 </body>
 </html>
